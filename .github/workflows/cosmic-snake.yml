@@ -1,6 +1,7 @@
 # Lives at: .github/workflows/cosmic-snake.yml
-# Turns your contribution graph into a pastel comet trail and refreshes it every day.
-name: Cosmic comet trail
+# Draws a golden firefly travelling through your contribution graph, in the colours of the
+# golden-hour header, and refreshes it every day.
+name: Firefly trail
 
 on:
   schedule:
@@ -17,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Draw the pastel comet trail
+      - name: Draw the firefly trail
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/cosmic-snake.svg?color_snake=#F9A8D4&color_dots=#F3F0FA,#FBCFE8,#F9A8D4,#C4B5FD,#A78BFA
-            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#FBCFE8&color_dots=#161b22,#4A3B5C,#8E6FB8,#C4B5FD,#FBCFE8
+            dist/cosmic-snake.svg?color_snake=#E8B4B8&color_dots=#EEF2F7,#CFE0F2,#A9C4E8,#A8C9A0,#F6CFA0
+            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#F6CFA0&color_dots=#161b22,#2B3A67,#4F6FA8,#7FAA80,#F6E0A8
 
       - name: Publish to the output branch
         run: |
@@ -32,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "Update comet trail"
+          git commit -m "Update firefly trail"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
