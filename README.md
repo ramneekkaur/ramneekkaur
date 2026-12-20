@@ -1,10 +1,10 @@
-<!-- ✦ Header: new random gradient on each load, twinkling text ✦ -->
+<!-- ✦ Header: fixed cosmic gradient so the text is readable in light and dark mode ✦ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=220&section=header&text=Ramneek%20Kaur&fontSize=56&fontColor=ffffff&fontAlignY=36&animation=twinkling&desc=%E2%9D%80%20Cultivating%20Intelligence%20Across%20the%20Cosmos%20%E2%9D%80&descSize=18&descAlignY=58" alt="Ramneek Kaur — Cultivating Intelligence Across the Cosmos" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:4C1D95,100:DB2777&height=220&section=header&text=Ramneek%20Kaur&fontSize=56&fontColor=ffffff&fontAlignY=36&animation=twinkling&desc=%E2%9D%80%20Cultivating%20Intelligence%20Across%20the%20Cosmos%20%E2%9D%80&descSize=18&descAlignY=58" alt="Ramneek Kaur — Cultivating Intelligence Across the Cosmos" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=8B5CF6&center=true&vCenter=true&width=620&lines=%3E+uplink+established...;Multilingual+NLP+%26+LLMs;Trustworthy+%26+explainable+AI;Growing+quantum+roots;Scroll+to+grow" alt="Typing intro"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=2500&color=8B5CF6&center=true&vCenter=true&width=620&lines=%3E+uplink+established...;Multilingual+NLP+%26+LLMs;Trustworthy+%26+explainable+AI;Growing+quantum+roots;Scroll+to+grow" alt="Typing intro"/>
 </p>
 
 <p align="center">
@@ -78,7 +78,9 @@ status:          open to research collaborations ✦
   </picture>
 </p>
 
-<!-- ✦ Footer: also changes colour on each load ✦ -->
+<p align="center"><sub>✦ see you among the stars ✦</sub></p>
+
+<!-- ✦ Footer: a new random colour on each load ✦ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&section=footer&text=%E2%9C%A6%20see%20you%20among%20the%20stars%20%E2%9C%A6&fontSize=18&fontColor=ffffff&fontAlignY=70" alt="Footer" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=110&section=footer" alt="Footer" width="100%"/>
 </p>
