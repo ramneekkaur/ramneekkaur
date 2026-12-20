@@ -1,5 +1,5 @@
-# Put this file in your ramneekkaur repo at: .github/workflows/cosmic-snake.yml
-# It turns your contribution graph into a comet trail and refreshes it every day.
+# Lives at: .github/workflows/cosmic-snake.yml
+# Turns your contribution graph into a pastel comet trail and refreshes it every day.
 name: Cosmic comet trail
 
 on:
@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Draw the comet trail
+      - name: Draw the pastel comet trail
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/cosmic-snake.svg?color_snake=#EC4899&color_dots=#ebedf0,#ddd6fe,#c4b5fd,#8b5cf6,#5b21b6
-            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#F472B6&color_dots=#161b22,#2e1065,#5b21b6,#8b5cf6,#c4b5fd
+            dist/cosmic-snake.svg?color_snake=#F9A8D4&color_dots=#F3F0FA,#FBCFE8,#F9A8D4,#C4B5FD,#A78BFA
+            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#FBCFE8&color_dots=#161b22,#4A3B5C,#8E6FB8,#C4B5FD,#FBCFE8
 
       - name: Publish to the output branch
         run: |
