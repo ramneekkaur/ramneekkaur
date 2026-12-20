@@ -1,1 +1,36 @@
+# Put this file in your ramneekkaur repo at: .github/workflows/cosmic-snake.yml
+# It turns your contribution graph into a comet trail and refreshes it every day.
+name: Cosmic comet trail
 
+on:
+  schedule:
+    - cron: "0 3 * * *"   # every day at 03:00 UTC
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Draw the comet trail
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/cosmic-snake.svg?color_snake=#EC4899&color_dots=#ebedf0,#ddd6fe,#c4b5fd,#8b5cf6,#5b21b6
+            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#F472B6&color_dots=#161b22,#2e1065,#5b21b6,#8b5cf6,#c4b5fd
+
+      - name: Publish to the output branch
+        run: |
+          cd dist
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Update comet trail"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
