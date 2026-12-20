@@ -1,5 +1,5 @@
-<!-- Header (assets/header.svg): golden hour on the hill. A girl codes on her laptop beside a telescope and an observatory,
-     while code and physics symbols drift up into the first stars. -->
+<!-- A day on the hill: the header and footer turn from morning to night every 40 seconds.
+     The girl codes, sips her coffee and keeps her books beside her. -->
 <p align="center">
   <img src="assets/header.svg" alt="Ramneek Kaur · girl who codes · stargazer · physics &amp; space lover" width="100%"/>
 </p>
@@ -15,9 +15,9 @@
   <a href="mailto:kaurramneek2099@gmail.com"><img src="https://img.shields.io/badge/Send%20a%20signal-A8C9A0?style=flat-square&logo=gmail&logoColor=2F5236" alt="Email"/></a>
 </p>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt=""/></p>
+<br/>
 
-### ✦ 01 · About &nbsp;<sub>`> CREW PROFILE`</sub>
+<img src="assets/section-about.svg" width="100%" alt="About me · morning"/>
 
 - **Base:** Paderborn, Germany
 - **Mission:** MSc Computer Science @ Universität Paderborn
@@ -25,25 +25,49 @@
 - **Flight log:** 4 years of industry ML @ ZS Associates
 - **Status:** open to research collaborations
 
-### ✦ 02 · What's growing &nbsp;<sub>`> CURRENT MISSION`</sub>
+<br/>
+
+<img src="assets/section-growing.svg" width="100%" alt="What's growing · midday"/>
 
 **HTYLLM2 · How to Train Your LLM 2**: a research project in the DICE group at Paderborn. Our nine-member team is adapting a frozen Llama-3.2-1B for multilingual use with a lightweight router and per-cluster LoRA experts. The hybrid approach cut held-out perplexity by **49.7%**.
 
 - **My part:** data and routing. I built an HPLT 3.0 cleaning pipeline for 10 new languages and benchmarked 5 multilingual embedding backends for routing.
 - **Phase 2 (ongoing):** a scaling study of five architectures, from dense attention and mixture-of-experts to Mamba-2 and Gated DeltaNet hybrids.
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt=""/></p>
+<br/>
 
-### ✦ 03 · Constellations of work &nbsp;<sub>`> PROJECTS`</sub>
+<img src="assets/section-projects.svg" width="100%" alt="Projects · golden hour"/>
 
-| Project | What it does |
-|---|---|
-| **Backdoor attacks in machine unlearning for face recognition** <br/><sub>MSc project</sub> | Built a digital-trigger pipeline and backdoored an ArcFace model while keeping verification intact (AUC ≈ 99.96%), as groundwork for backdoor-aware unlearning |
-| **RAG pipeline** | Hybrid BM25 + vector retrieval with reranking, RAGAS evaluation and hallucination checks |
-| **[Fast RGCN on MUTAG](https://github.com/ramneekkaur/XAI_Mini_Project_SS2025)** | A relational graph network with GNNExplainer showing which relations drive its predictions |
-| **[Cosmic Garden](https://github.com/ramneekkaur/My-Portfolio)** | My portfolio, with a "Land the Seed" game hidden inside. [Try to land it →](https://ramneek-cosmic-garden.vercel.app/) |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Backdoor attacks in machine unlearning for face recognition</b><br/>
+      <sub>MSc project</sub><br/><br/>
+      Built a digital-trigger pipeline and backdoored an ArcFace model while keeping verification intact (AUC ≈ 99.96%), as groundwork for backdoor-aware unlearning.
+    </td>
+    <td width="50%" valign="top">
+      <b>RAG pipeline</b><br/>
+      <sub>Retrieval-augmented generation</sub><br/><br/>
+      Hybrid BM25 + vector retrieval with reranking, RAGAS evaluation and hallucination checks.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/ramneekkaur/XAI_Mini_Project_SS2025">Fast RGCN on MUTAG</a></b><br/>
+      <sub>Explainable AI</sub><br/><br/>
+      A relational graph network with GNNExplainer showing which relations drive its predictions.
+    </td>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/ramneekkaur/My-Portfolio">Cosmic Garden</a></b><br/>
+      <sub>Portfolio</sub><br/><br/>
+      My portfolio, with a "Land the Seed" game hidden inside. <a href="https://ramneek-cosmic-garden.vercel.app/">Try to land it →</a>
+    </td>
+  </tr>
+</table>
 
-### ✦ 04 · Neural ecosystem &nbsp;<sub>`> TOOLS`</sub>
+<br/>
+
+<img src="assets/section-toolkit.svg" width="100%" alt="Toolkit · dusk"/>
 
 <p>
   <img src="https://img.shields.io/badge/Python-A9C4E8?style=flat-square&logo=python&logoColor=2B3A67" alt="Python"/>
@@ -58,17 +82,21 @@
   <img src="https://img.shields.io/badge/Git-E8B4B8?style=flat-square&logo=git&logoColor=5B3A40" alt="Git"/>
 </p>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt=""/></p>
+<br/>
 
-### ✦ 05 · Quantum roots &nbsp;<sub>`> INTERESTS`</sub>
+<img src="assets/section-curiosities.svg" width="100%" alt="Curiosities · night"/>
 
-![Multilingual NLP](https://img.shields.io/badge/Multilingual%20NLP-A9C4E8?style=flat-square)
-![LLMs](https://img.shields.io/badge/How%20LLMs%20learn-E8B4B8?style=flat-square)
-![Evaluation](https://img.shields.io/badge/Evaluating%20generated%20text-F6CFA0?style=flat-square)
-![XAI](https://img.shields.io/badge/Trustworthy%20%26%20explainable%20AI-A8C9A0?style=flat-square)
-![Quantum](https://img.shields.io/badge/Quantum%20computing-C9D6E8?style=flat-square)
+<p>
+  <img src="https://img.shields.io/badge/Multilingual%20NLP-A9C4E8?style=flat-square" alt="Multilingual NLP"/>
+  <img src="https://img.shields.io/badge/How%20LLMs%20learn-E8B4B8?style=flat-square" alt="How LLMs learn"/>
+  <img src="https://img.shields.io/badge/Evaluating%20generated%20text-F6CFA0?style=flat-square" alt="Evaluating generated text"/>
+  <img src="https://img.shields.io/badge/Trustworthy%20%26%20explainable%20AI-A8C9A0?style=flat-square" alt="Trustworthy & explainable AI"/>
+  <img src="https://img.shields.io/badge/Quantum%20computing-C9D6E8?style=flat-square" alt="Quantum computing"/>
+</p>
 
-### ✦ 06 · Firefly trail &nbsp;<sub>`> CONTRIBUTIONS`</sub>
+<br/>
+
+<img src="assets/section-trail.svg" width="100%" alt="Firefly trail · midnight"/>
 
 <p align="center">
   <picture>
@@ -78,7 +106,7 @@
   </picture>
 </p>
 
-<!-- Footer (assets/footer.svg): the same hills at night under a big moon, with fireflies. -->
+<!-- Footer: the same hills, also turning from morning to night -->
 <p align="center">
-  <img src="assets/footer.svg" alt="The same hills at night under a big moon. See you among the stars." width="100%"/>
+  <img src="assets/footer.svg" alt="The same hills as the day turns from morning to night. See you among the stars." width="100%"/>
 </p>
