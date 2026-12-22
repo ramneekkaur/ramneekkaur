@@ -1,5 +1,5 @@
 <!-- A day on the hill: the header and footer turn from morning to night every 40 seconds.
-     The girl codes, sips her coffee and keeps her books beside her. 
+     The girl codes, sips her coffee and keeps her books beside her. -->
 <p align="center">
   <img src="assets/header.svg" alt="Ramneek Kaur · girl who codes · stargazer · physics &amp; space lover" width="100%"/>
 </p>
