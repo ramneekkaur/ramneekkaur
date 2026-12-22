@@ -1,33 +1,35 @@
 <!-- A day on the hill: the header and footer turn from morning to night every 40 seconds.
-     The girl codes, sips her coffee and keeps her books beside her. -->
+     The girl codes, sips her coffee and keeps her books beside her. 
 <p align="center">
   <img src="assets/header.svg" alt="Ramneek Kaur · girl who codes · stargazer · physics &amp; space lover" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=2500&color=7C98C4&center=true&vCenter=true&width=620&lines=%3E+uplink+established...;girl+who+codes+%C2%B7+stargazer;Physics+%26+space+lover;Multilingual+NLP+%26+LLMs;Trustworthy+%26+explainable+AI;Growing+quantum+roots" alt="Typing intro"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=2500&color=7C98C4&center=true&vCenter=true&width=620&lines=hello+from+the+hill...;girl+who+codes+%C2%B7+stargazer;Physics+%26+space+lover;Multilingual+NLP+%26+LLMs;Trustworthy+%26+explainable+AI;Growing+quantum+roots" alt="Typing intro"/>
 </p>
 
 <p align="center">
   <a href="https://ramneek-cosmic-garden.vercel.app/"><img src="https://img.shields.io/badge/%E2%9D%80%20Cosmic%20Garden-F6CFA0?style=flat-square" alt="Portfolio"/></a>
   <a href="https://ramneek-cosmic-garden.vercel.app/resume/Ramneek_Kaur_Resume.pdf"><img src="https://img.shields.io/badge/Resume-E8B4B8?style=flat-square&logo=readdotcv&logoColor=5B3A40" alt="Resume"/></a>
   <a href="https://www.linkedin.com/in/ramneek-kaur-31734a189/"><img src="https://img.shields.io/badge/LinkedIn-A9C4E8?style=flat-square&logo=linkedin&logoColor=2B3A67" alt="LinkedIn"/></a>
-  <a href="mailto:kaurramneek2099@gmail.com"><img src="https://img.shields.io/badge/Send%20a%20signal-A8C9A0?style=flat-square&logo=gmail&logoColor=2F5236" alt="Email"/></a>
+  <a href="mailto:kaurramneek2099@gmail.com"><img src="https://img.shields.io/badge/Say%20hello-A8C9A0?style=flat-square&logo=gmail&logoColor=2F5236" alt="Say hello"/></a>
 </p>
 
 <br/>
 
-<img src="assets/section-about.svg" width="100%" alt="About me · morning"/>
+<img src="assets/section-about.svg" width="100%" alt="About me"/>
 
-- **Base:** Paderborn, Germany
-- **Mission:** MSc Computer Science @ Universität Paderborn
-- **Specialisation:** multilingual NLP · reliable language generation
-- **Flight log:** 4 years of industry ML @ ZS Associates
-- **Status:** open to research collaborations
+Hi, I'm Ramneek 🌿 a girl who codes, gazes at the stars and loves physics. Here's a little about me:
+
+- 🏡 **Home:** Paderborn, Germany
+- 📖 **Studying:** MSc Computer Science @ Universität Paderborn
+- 🌱 **Tending to:** multilingual NLP · reliable language generation
+- 🧺 **Before this:** 4 years of industry ML @ ZS Associates
+- ✉️ **Say hello:** my door is always open for research collaborations
 
 <br/>
 
-<img src="assets/section-growing.svg" width="100%" alt="What's growing · midday"/>
+<img src="assets/section-growing.svg" width="100%" alt="What's growing"/>
 
 **HTYLLM2 · How to Train Your LLM 2**: a research project in the DICE group at Paderborn. Our nine-member team is adapting a frozen Llama-3.2-1B for multilingual use with a lightweight router and per-cluster LoRA experts. The hybrid approach cut held-out perplexity by **49.7%**.
 
@@ -36,7 +38,7 @@
 
 <br/>
 
-<img src="assets/section-projects.svg" width="100%" alt="Projects · golden hour"/>
+<img src="assets/section-projects.svg" width="100%" alt="Projects"/>
 
 <table>
   <tr>
@@ -67,7 +69,7 @@
 
 <br/>
 
-<img src="assets/section-toolkit.svg" width="100%" alt="Toolkit · dusk"/>
+<img src="assets/section-toolkit.svg" width="100%" alt="Toolkit"/>
 
 <p>
   <img src="https://img.shields.io/badge/Python-A9C4E8?style=flat-square&logo=python&logoColor=2B3A67" alt="Python"/>
@@ -84,7 +86,7 @@
 
 <br/>
 
-<img src="assets/section-curiosities.svg" width="100%" alt="Curiosities · night"/>
+<img src="assets/section-curiosities.svg" width="100%" alt="Curiosities"/>
 
 <p>
   <img src="https://img.shields.io/badge/Multilingual%20NLP-A9C4E8?style=flat-square" alt="Multilingual NLP"/>
@@ -96,7 +98,7 @@
 
 <br/>
 
-<img src="assets/section-trail.svg" width="100%" alt="Firefly trail · midnight"/>
+<img src="assets/section-trail.svg" width="100%" alt="Firefly trail"/>
 
 <p align="center">
   <picture>
