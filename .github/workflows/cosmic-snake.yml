@@ -1,6 +1,7 @@
 # Lives at: .github/workflows/cosmic-snake.yml
-# Draws a golden firefly travelling through your contribution graph, in the colours of the
-# golden-hour header, and refreshes it every day.
+# Draws a firefly travelling through your contribution graph and refreshes it every day.
+# Its colours follow the season, like the header: frost blues in winter, blossom pinks in
+# spring, golden hour in summer, maple and amber in autumn.
 name: Firefly trail
 
 on:
@@ -18,13 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Pick this season's colours
+        run: |
+          case "$(date -u +%-m)" in
+            12|1|2)  echo "LIGHT=color_snake=#8FA9C6&color_dots=#EEF2F7,#DCE6F0,#B9CCE0,#8FA9C6,#5F7FA6" >> "$GITHUB_ENV"
+                     echo "DARK=color_snake=#DCE6F0&color_dots=#161b22,#2A3550,#41557A,#6A86AE,#B9CCE0" >> "$GITHUB_ENV" ;;
+            3|4|5)   echo "LIGHT=color_snake=#E8A0B4&color_dots=#EEF2F7,#F8DCE4,#F2B8C8,#A8C9A0,#7FAA80" >> "$GITHUB_ENV"
+                     echo "DARK=color_snake=#F6C1D0&color_dots=#161b22,#3A2E40,#6B4A63,#7FAA80,#F6C1D0" >> "$GITHUB_ENV" ;;
+            6|7|8)   echo "LIGHT=color_snake=#E8B4B8&color_dots=#EEF2F7,#CFE0F2,#A9C4E8,#A8C9A0,#F6CFA0" >> "$GITHUB_ENV"
+                     echo "DARK=color_snake=#F6CFA0&color_dots=#161b22,#2B3A67,#4F6FA8,#7FAA80,#F6E0A8" >> "$GITHUB_ENV" ;;
+            *)       echo "LIGHT=color_snake=#D9823F&color_dots=#EEF2F7,#F6E0B8,#E8B04A,#D9823F,#A8502E" >> "$GITHUB_ENV"
+                     echo "DARK=color_snake=#E8B04A&color_dots=#161b22,#3E2F22,#6B4A2E,#A8642E,#E8B04A" >> "$GITHUB_ENV" ;;
+          esac
+
       - name: Draw the firefly trail
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/cosmic-snake.svg?color_snake=#E8B4B8&color_dots=#EEF2F7,#CFE0F2,#A9C4E8,#A8C9A0,#F6CFA0
-            dist/cosmic-snake-dark.svg?palette=github-dark&color_snake=#F6CFA0&color_dots=#161b22,#2B3A67,#4F6FA8,#7FAA80,#F6E0A8
+            dist/cosmic-snake.svg?${{ env.LIGHT }}
+            dist/cosmic-snake-dark.svg?palette=github-dark&${{ env.DARK }}
 
       - name: Publish to the output branch
         run: |

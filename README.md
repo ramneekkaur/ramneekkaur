@@ -108,6 +108,41 @@ Hi, I'm Ramneek 🌿 a girl who codes, gazes at the stars and loves physics. Her
   </picture>
 </p>
 
+<!-- The hill through the year: every month in a fold-out gallery -->
+<details>
+  <summary><b>🌙 The hill through the year</b> · <sub>open to see every month</sub></summary>
+  <br/>
+  <p align="center"><sub>The scene above changes by itself every month. Click a picture to watch that month play.</sub></p>
+  <table>
+  <tr><td colspan="3" align="center"><sub><b>❄️ Winter</b></sub></td></tr>
+  <tr>
+    <td align="center" width="33%"><a href="assets/months/header-12.svg"><img src="assets/months/thumb-12.webp" width="100%" alt="The hill in December: snow and fairy lights"/></a><br/><sub><b>December</b> · snow and fairy lights</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-01.svg"><img src="assets/months/thumb-01.webp" width="100%" alt="The hill in January: frost and Orion"/></a><br/><sub><b>January</b> · frost and Orion</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-02.svg"><img src="assets/months/thumb-02.webp" width="100%" alt="The hill in February: hearts"/></a><br/><sub><b>February</b> · hearts</sub></td>
+  </tr>
+  <tr><td colspan="3" align="center"><sub><b>🌸 Spring</b></sub></td></tr>
+  <tr>
+    <td align="center" width="33%"><a href="assets/months/header-03.svg"><img src="assets/months/thumb-03.webp" width="100%" alt="The hill in March: first blossoms"/></a><br/><sub><b>March</b> · first blossoms</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-04.svg"><img src="assets/months/thumb-04.webp" width="100%" alt="The hill in April: rain and rainbow"/></a><br/><sub><b>April</b> · rain and rainbow</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-05.svg"><img src="assets/months/thumb-05.webp" width="100%" alt="The hill in May: most flowers"/></a><br/><sub><b>May</b> · most flowers</sub></td>
+  </tr>
+  <tr><td colspan="3" align="center"><sub><b>🌻 Summer</b></sub></td></tr>
+  <tr>
+    <td align="center" width="33%"><a href="assets/months/header-06.svg"><img src="assets/months/thumb-06.webp" width="100%" alt="The hill in June: longest day"/></a><br/><sub><b>June</b> · longest day</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-07.svg"><img src="assets/months/thumb-07.webp" width="100%" alt="The hill in July: Summer Triangle"/></a><br/><sub><b>July</b> · Summer Triangle</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-08.svg"><img src="assets/months/thumb-08.webp" width="100%" alt="The hill in August: Perseid meteors"/></a><br/><sub><b>August</b> · Perseid meteors</sub></td>
+  </tr>
+  <tr><td colspan="3" align="center"><sub><b>🍂 Autumn</b></sub></td></tr>
+  <tr>
+    <td align="center" width="33%"><a href="assets/months/header-09.svg"><img src="assets/months/thumb-09.webp" width="100%" alt="The hill in September: harvest moon"/></a><br/><sub><b>September</b> · harvest moon</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-10.svg"><img src="assets/months/thumb-10.webp" width="100%" alt="The hill in October: lanterns"/></a><br/><sub><b>October</b> · lanterns</sub></td>
+    <td align="center" width="33%"><a href="assets/months/header-11.svg"><img src="assets/months/thumb-11.webp" width="100%" alt="The hill in November: fog"/></a><br/><sub><b>November</b> · fog</sub></td>
+  </tr>
+  </table>
+  <p align="center"><a href="https://ramneek-cosmic-garden.vercel.app/seasons.html">✨ Flip through the seasons on my website →</a></p>
+</details>
+
+<br/>
 <!-- Footer: the same hills, also turning from morning to night -->
 <p align="center">
   <img src="assets/footer.svg" alt="The same hills as the day turns from morning to night. See you among the stars." width="100%"/>
