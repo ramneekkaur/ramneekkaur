@@ -373,29 +373,30 @@ def perseids(begin):
 def girl(begin):
     """Girl seen from behind. Arm motion is computed frame by frame in girl_motion.py."""
     import girl_motion as gm
-    outfit = SE.OUTFITS[S["outfit"]]
+    outfit = S["outfit_colours"]
     M = gm.build(outfit=outfit, sip_tilt=SE.SIP_TILT[S["drink"]])
     cup_gfx = SE.DRINKS[S["drink"]]
-    _unused = '''
-          <path d="M1,-2 L4.2,-13.2" stroke="#F3A6B8" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M1.5,-3.6 L1.9,-5 M2.4,-6.8 L2.8,-8.2 M3.3,-10 L3.7,-11.4" stroke="#FFFFFF" stroke-width="1.3" opacity=".85"/>
-          <path d="M-2.8,6 L-3.7,-5 L3.7,-5 L2.8,6 Z" fill="#C8996A"/>
-          <path d="M-3.55,-3.2 L-3.7,-5 L3.7,-5 L3.55,-3.2 Z" fill="#EAD7BF"/>
-          <path d="M-3.2,1.2 L-3.0,3.6 L3.0,3.6 L3.2,1.2 Z" fill="#A9774C" opacity=".55"/>
-          <rect x="-2.6" y="-4.6" width="2.2" height="2" rx=".5" fill="#FFFFFF" opacity=".6"/>
-          <rect x=".4" y="-3.8" width="2" height="1.9" rx=".5" fill="#FFFFFF" opacity=".5"/>
-          <path d="M-2.8,6 L-3.7,-5 L3.7,-5 L2.8,6 Z" fill="#EAF5FA" fill-opacity=".18" stroke="#F4FAFD" stroke-width=".6" stroke-opacity=".85"/>
-          <path d="M-2.6,4 L-3.3,-3" stroke="#FFFFFF" stroke-width=".7" opacity=".55" stroke-linecap="round"/>
-          <circle cx="2.2" cy="1" r=".35" fill="#FFFFFF" opacity=".8"/><circle cx="1.6" cy="3.2" r=".3" fill="#FFFFFF" opacity=".7"/>'''
     glow_op = phase_opacity([.55, .4, .35, .75, .9, 1, 1, .55], begin)
     markup = f'''
   <g transform="translate(300,269) scale(1.2)">
     <ellipse cx="0" cy="1" rx="26" ry="4" fill="#2F5236" opacity=".35"/>
-    <g transform="translate(-47,0)">
-      <rect x="-9" y="-4.2" width="18" height="4.2" rx=".8" fill="#9DB89A"/><rect x="-9" y="-4.2" width="18" height="1" fill="#F7F1E6" opacity=".8"/>
-      <rect x="-8" y="-8" width="16" height="3.8" rx=".8" fill="#E9B4B8" transform="rotate(-4 0 -6)"/>
-      <rect x="-7" y="-11.4" width="14" height="3.4" rx=".8" fill="#EFE3C8" transform="rotate(3 0 -10)"/>
-      <path d="M3,-8.6 L3,-3.4 L4.2,-4.4 L5.4,-3.4 L5.4,-8.6" fill="#C4848A" transform="rotate(3 0 -10)"/>
+    <g transform="translate(-47,0)"><!-- three books: two show their spines, the middle one its pages -->
+      <ellipse cx="0" cy=".7" rx="11.5" ry="1.7" fill="#2B3A3A" opacity=".22"/>
+      <rect x="-9.5" y="-4.4" width="19" height="4.4" rx=".7" fill="#4F7F78"/>
+      <rect x="-9.5" y="-4.4" width="19" height="1" rx=".5" fill="#6E9F96"/>
+      <path d="M-6.6,-4.3 L-6.6,-.1 M6.6,-4.3 L6.6,-.1" stroke="#E8C77A" stroke-width=".7"/>
+      <rect x="-3" y="-3.1" width="6" height="1.7" rx=".3" fill="#EFE3C8"/>
+      <g transform="rotate(-4 0 -6)">
+        <rect x="-8.6" y="-8.4" width="17.2" height="4" rx=".7" fill="#D98C97"/>
+        <rect x="-7.9" y="-7.7" width="16.2" height="2.6" fill="#FBF4E6"/>
+        <path d="M-7.7,-6.9 H8.1 M-7.7,-6.1 H8.1" stroke="#E2D6BF" stroke-width=".25"/>
+      </g>
+      <g transform="rotate(3 0 -10)">
+        <rect x="-7.4" y="-11.8" width="14.8" height="3.6" rx=".7" fill="#E9D3A2"/>
+        <rect x="-7.4" y="-11.8" width="14.8" height=".9" rx=".45" fill="#F6E7C4"/>
+        <path d="M-5,-11.7 L-5,-8.3 M5,-11.7 L5,-8.3" stroke="#B98F55" stroke-width=".55"/>
+        <path d="M2,-8.6 L2,-6.4 L3,-7.2 L4,-6.4 L4,-8.6 Z" fill="#C0605E"/>
+      </g>
     </g>
     <g opacity=".5">{glow_op}<ellipse cx="0" cy="-17" rx="26" ry="20" fill="url(#screenGlow)" class="glow"/></g>
     <g transform="rotate(8 14 -20)">
@@ -450,11 +451,14 @@ def girl(begin):
     for key, old in SE.OLD_GIRL.items():           # her clothes for the season
         markup = markup.replace(f'fill="{old}"', f'fill="{outfit[key]}"').replace(f'stroke="{old}"', f'stroke="{outfit[key]}"')
     if SEASON == "winter":                          # cosy knitted scarf
-        scarf = ('<path d="M-7.4,-31 Q0,-27.4 7.4,-31 L7.2,-34.4 Q0,-31.2 -7.2,-34.4 Z" fill="#B5534B"/>'
-                 '<path d="M-6,-32.6 Q0,-29.6 6,-32.6" stroke="#F3E7D3" stroke-width=".7" fill="none"/>'
-                 '<path d="M-4.2,-31 L-6,-19.5 L-2.2,-19.2 L-.6,-30.2 Z" fill="#A9473F"/>'
-                 '<path d="M-5.3,-24 L-1.7,-23.8 M-5.6,-22 L-2,-21.8" stroke="#F3E7D3" stroke-width=".6"/>'
-                 '<path d="M-5.8,-19.4 L-6.2,-17.8 M-4.8,-19.3 L-5,-17.6 M-3.8,-19.3 L-3.8,-17.6 M-2.8,-19.2 L-2.6,-17.6" stroke="#A9473F" stroke-width=".6"/>')
+        sc = S["scarf"]
+        sc_dk = SE._mix(sc, "#2A1E24", .12)
+        stripe = "#FFFFFF" if sc.upper() in ("#F2B8C6",) else "#F3E7D3"
+        scarf = (f'<path d="M-7.4,-31 Q0,-27.4 7.4,-31 L7.2,-34.4 Q0,-31.2 -7.2,-34.4 Z" fill="{sc}"/>'
+                 f'<path d="M-6,-32.6 Q0,-29.6 6,-32.6" stroke="{stripe}" stroke-width=".7" fill="none"/>'
+                 f'<path d="M-4.2,-31 L-6,-19.5 L-2.2,-19.2 L-.6,-30.2 Z" fill="{sc_dk}"/>'
+                 f'<path d="M-5.3,-24 L-1.7,-23.8 M-5.6,-22 L-2,-21.8" stroke="{stripe}" stroke-width=".6"/>'
+                 f'<path d="M-5.8,-19.4 L-6.2,-17.8 M-4.8,-19.3 L-5,-17.6 M-3.8,-19.3 L-3.8,-17.6 M-2.8,-19.2 L-2.6,-17.6" stroke="{sc_dk}" stroke-width=".6"/>')
         markup = markup.replace('<rect x="-2.6" y="-35" width="5.2" height="6" rx="2" fill="#E5B08F"/>',
                                 '<rect x="-2.6" y="-35" width="5.2" height="6" rx="2" fill="#E5B08F"/>' + scarf)
         markup = markup.replace('<ellipse cx="0" cy="1" rx="26" ry="4" fill="#2F5236" opacity=".35"/>',
@@ -536,7 +540,7 @@ def build_header(begin="0s"):
   {hills}
   {mid}
   {observatory(852, 211, 1, begin)}
-  {SE.tree(SEASON, 784, 214, 1.0, MONTH)}
+  {SE.tree(SEASON, 772, 216, 1.3, MONTH)}
   {near}
   {girl(begin)}
   <g>{grass_blades(120 if SEASON == "winter" else 260, 332, HILL["grass"], rnd)}</g>

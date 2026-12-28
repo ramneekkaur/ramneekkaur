@@ -71,7 +71,32 @@ POSES = [
     (19.6, "W", None,            1.0,  3,  0.0,  0, 0),     # back to the laptop (hand slides behind her)
     (20.0, "W", None,            1.0,  3,  0.0,  0, 0),
 ]
-IN_HAND = (10.5, 17.6)   # cup swaps from grass to hand (and back) while her hand is holding it still
+IN_HAND = (10.5, 17.6)
+
+# The mug is held by its handle. On the grass the handle faces her, so the mug body sits to the left of
+# her hand. As she lifts it she turns the mug so its body ends up in front of her face (hidden by her
+# head) while she sips, then turns it back on the way down. BODY_DX is where the body sits relative to
+# her hand; the handle is redrawn every frame between the body and her hand.
+BODY_DX = 5.6
+TURN = ((10.8, 13.0, -1, 1), (15.3, 17.3, 1, -1))   # (start, end, from side, to side)
+
+
+def body_side(t):
+    for t0, t1, a, b in TURN:
+        if t0 <= t <= t1:
+            u = (t - t0) / (t1 - t0)
+            u = u * u * u * (u * (u * 6 - 15) + 10)
+            return a + (b - a) * u
+    return 1 if TURN[0][1] < t < TURN[1][0] else -1
+
+
+def handle_d(dx):
+    """The handle as a loop from the mug's edge out past her grip point (0,0)."""
+    if abs(dx) < 4.1:                      # handle turned toward us: her hand covers it
+        return "M0,-.4 C0,-.4 0,.4 0,.4"
+    s = 1 if dx < 0 else -1
+    e, o = dx + 3.9 * s, 1.0 * s
+    return f"M{e:.2f},-2.4 C{o + .6 * s:.2f},-2.6 {o + .6 * s:.2f},3.4 {e:.2f},3.2"   # cup swaps from grass to hand (and back) while her hand is holding it still
 
 
 def pose_angles():
@@ -202,6 +227,10 @@ def build(begin_unused=None, outfit=None, sip_tilt=14):
     hand_rot = [f2(st["a2"] + st["wrist"]) for st in states]
     cuff_rot = [f2(st["a2"]) for st in states]
     cup_rot = [f2(st["tilt"] * sip_tilt / 14.0) for st in states]
+    sides = [body_side(t) for t in times]
+    sides[-1] = sides[0]
+    body_pos = [f"{f2(BODY_DX * sd)} 0" for sd in sides]
+    handle_ds = [handle_d(BODY_DX * sd) for sd in sides]
     lean = [f"{f2(st['lean'])} 0 0" for st in states]
     head = [f"{f2(st['head'])} 0 -34" for st in states]
 
@@ -219,9 +248,13 @@ def build(begin_unused=None, outfit=None, sip_tilt=14):
               '<ellipse cx=".3" cy="0" rx="2.5" ry="1.95" fill="#E5B08F"/>'
               '<ellipse cx="-.3" cy="-1.55" rx="1.3" ry=".75" fill="#DFA684" transform="rotate(-25 -.3 -1.55)"/>'
               '<path d="M1.6,-1.3 Q2.6,0 1.6,1.3" stroke="#D49C7C" stroke-width=".45" fill="none"/></g></g>'),
-        cup_in_hand=lambda gfx: (f'<g opacity="0">{in_hand}<g>{anim_t("translate", hand_pos)}<g>{anim_t("rotate", cup_rot)}{gfx}</g></g></g>'),
-        cup_on_grass=lambda gfx: (f'<g opacity="1">{on_grass}<ellipse cx="{CUP_AT[0]}" cy="0.4" rx="4.2" ry="1.1" fill="#2F5236" opacity=".35"/>'
-                                  f'<g transform="translate({CUP_AT[0]},{CUP_AT[1]})">{gfx}</g></g>'),
+        cup_in_hand=lambda d: (f'<g opacity="0">{in_hand}<g>{anim_t("translate", hand_pos)}<g>{anim_t("rotate", cup_rot)}'
+                               f'<path d="{handle_ds[0]}" stroke="{d["handle"]}" stroke-width="{d["hw"]}" fill="none" stroke-linecap="round">{anim("d", handle_ds)}</path>'
+                               f'<g>{anim_t("translate", body_pos)}{d["body"]}</g></g></g></g>'),
+        cup_on_grass=lambda d: (f'<g opacity="1">{on_grass}<ellipse cx="{CUP_AT[0] - BODY_DX}" cy="0.4" rx="4.4" ry="1.1" fill="#2F5236" opacity=".35"/>'
+                                f'<g transform="translate({CUP_AT[0]},{CUP_AT[1]})">'
+                                f'<path d="{handle_d(-BODY_DX)}" stroke="{d["handle"]}" stroke-width="{d["hw"]}" fill="none" stroke-linecap="round"/>'
+                                f'<g transform="translate({-BODY_DX},0)">{d["body"]}</g></g></g>'),
         lean=lambda: anim_t("rotate", lean),
         head=lambda: anim_t("rotate", head),
     )

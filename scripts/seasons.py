@@ -34,6 +34,41 @@ OUTFITS = {
     "summer": dict(torso="#F2E6D8", shade="#E0D0BD", seam="#CFBBA2", collar="#FBF5EC", hi="#FFFFFF",
                    rsleeve="#E9DAC8", rcrease="#D3C1AA", upper="#EADBC9", ucrease="#D3C1AA", fore="#E5B08F", cuff="#E5B08F"),
 }
+# one colour per month: (kind, main colour, scarf colour in winter)
+MONTH_STYLE = {
+    12: ("coat", "#5E7F64", "#B5534B"),      # forest-green coat, red scarf
+    1: ("coat", "#C49A74", "#B5534B"),       # camel coat, red scarf
+    2: ("coat", "#C2444E", "#F2B8C6"),       # Valentine's red coat, pink scarf
+    3: ("cardigan", "#A9C29A", None),        # sage
+    4: ("cardigan", "#EBC673", None),        # butter yellow
+    5: ("cardigan", "#B7A1D6", None),        # lilac
+    6: ("summer", "#F2E6D8", None),          # cream
+    7: ("summer", "#A9C8E8", None),          # sky blue
+    8: ("summer", "#F4B39A", None),          # peach
+    9: ("cardigan", "#D99A9C", None),        # dusty rose
+    10: ("cardigan", "#4F8A8B", None),       # deep teal
+    11: ("cardigan", "#8E4A5A", None),       # wine
+}
+
+
+def _mix(c, to, k):
+    a = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(to[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(a, b))
+
+
+def outfit_for(month):
+    """All the shades of her clothes, worked out from the month's one colour."""
+    kind, c, _ = MONTH_STYLE[month]
+    dk = lambda k: _mix(c, "#2A1E24", k)
+    lt = lambda k: _mix(c, "#FFFFFF", k)
+    o = dict(torso=c, shade=dk(.09), seam=dk(.13), collar=lt(.3), hi=lt(.38), rsleeve=dk(.15), rcrease=dk(.25),
+             upper=dk(.06), ucrease=dk(.2), fore=dk(.03), cuff=lt(.25))
+    if kind == "summer":                       # short sleeves: bare forearm
+        o.update(fore="#E5B08F", cuff="#E5B08F")
+    return o
+
+
 OLD_GIRL = dict(torso="#D99A9C", shade="#C98A8E", seam="#C4848A", collar="#EDC0C1", hi="#F3C6C1",
                 rsleeve="#BF8086", rcrease="#AD6F75")
 
@@ -42,6 +77,7 @@ def config(month):
     season = SEASON_OF[month]
     return dict(month=month, season=season, sunset=SUNSET[month], hills=HILLS[season],
                 outfit={"winter": "coat", "summer": "summer"}.get(season, "cardigan"),
+                outfit_colours=outfit_for(month), scarf=MONTH_STYLE[month][2],
                 drink={"winter": "cocoa", "summer": "iced"}.get(season, "tea"),
                 banner_hill=BANNER_HILL[season])
 
@@ -58,35 +94,34 @@ def tmap_factory(sunset):
 
 
 # ---------------------------------------------------------------- drinks (grip point at 0,0; bottom at y=+6)
-DRINKS = {
-    "iced": '''
+DRINKS = {   # mug bodies centred on x=0, bottom at y=+6; the handle is drawn separately so it can turn
+    "iced": dict(handle="#F4FAFD", hw=1.3, body='''
           <path d="M1,-2 L4.2,-13.2" stroke="#F3A6B8" stroke-width="1.3" stroke-linecap="round"/>
           <path d="M1.5,-3.6 L1.9,-5 M2.4,-6.8 L2.8,-8.2 M3.3,-10 L3.7,-11.4" stroke="#FFFFFF" stroke-width="1.3" opacity=".85"/>
-          <path d="M-2.8,6 L-3.7,-5 L3.7,-5 L2.8,6 Z" fill="#C8996A"/>
-          <path d="M-3.55,-3.2 L-3.7,-5 L3.7,-5 L3.55,-3.2 Z" fill="#EAD7BF"/>
-          <path d="M-3.2,1.2 L-3.0,3.6 L3.0,3.6 L3.2,1.2 Z" fill="#A9774C" opacity=".55"/>
-          <rect x="-2.6" y="-4.6" width="2.2" height="2" rx=".5" fill="#FFFFFF" opacity=".6"/>
-          <rect x=".4" y="-3.8" width="2" height="1.9" rx=".5" fill="#FFFFFF" opacity=".5"/>
-          <path d="M-2.8,6 L-3.7,-5 L3.7,-5 L2.8,6 Z" fill="#EAF5FA" fill-opacity=".18" stroke="#F4FAFD" stroke-width=".6" stroke-opacity=".85"/>
-          <path d="M-2.6,4 L-3.3,-3" stroke="#FFFFFF" stroke-width=".7" opacity=".55" stroke-linecap="round"/>
-          <circle cx="2.2" cy="1" r=".35" fill="#FFFFFF" opacity=".8"/><circle cx="1.6" cy="3.2" r=".3" fill="#FFFFFF" opacity=".7"/>''',
-    "tea": '''
-          <path d="M3.7,-1.5 q3.2,0 3.2,2.6 q0,2.6 -3.2,2.6" stroke="#F1F6F8" stroke-width="1.1" fill="none" opacity=".9"/>
-          <rect x="-3.7" y="-3.6" width="7.4" height="9.6" rx="1.4" fill="#C98A3E" opacity=".85"/>
+          <rect x="-3.9" y="-3.8" width="7.8" height="9.8" rx="1.3" fill="#C8996A"/>
+          <rect x="-3.9" y="-3.8" width="7.8" height="2.2" rx="1" fill="#EAD7BF"/>
+          <rect x="-3.6" y="2.2" width="7.2" height="3.2" fill="#A9774C" opacity=".5"/>
+          <rect x="-2.6" y="-3.4" width="2.2" height="2" rx=".5" fill="#FFFFFF" opacity=".6"/>
+          <rect x=".4" y="-2.6" width="2" height="1.9" rx=".5" fill="#FFFFFF" opacity=".5"/>
+          <rect x="-3.9" y="-3.8" width="7.8" height="9.8" rx="1.3" fill="#EAF5FA" fill-opacity=".15" stroke="#F4FAFD" stroke-width=".6" stroke-opacity=".9"/>
+          <path d="M-2.7,4.4 L-2.7,-2.6" stroke="#FFFFFF" stroke-width=".7" opacity=".55" stroke-linecap="round"/>
+          <circle cx="2.2" cy="1.4" r=".35" fill="#FFFFFF" opacity=".8"/><circle cx="1.6" cy="3.4" r=".3" fill="#FFFFFF" opacity=".7"/>'''),
+    "tea": dict(handle="#F1F6F8", hw=1.1, body='''
+          <rect x="-3.7" y="-3.6" width="7.4" height="9.6" rx="1.4" fill="#C98A3E" opacity=".9"/>
           <rect x="-3.7" y="-3.6" width="7.4" height="9.6" rx="1.4" fill="#EAF5FA" fill-opacity=".15" stroke="#F4FAFD" stroke-width=".6"/>
           <path d="M-2.4,-3.6 Q-3.4,-1 -2.6,1.4" stroke="#FFFFFF" stroke-width=".5" fill="none"/>
           <rect x="-3.6" y="1.2" width="2" height="2.4" fill="#F7E8C8" stroke="#E2CFA6" stroke-width=".3"/>
           <path d="M-2.6,1.2 L-2.6,-3.6" stroke="#FFFFFF" stroke-width=".3"/>
           <path class="steam" d="M-1,-5 q-1.5,-2 0,-4 q1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>
-          <path class="steam" style="animation-delay:1.4s" d="M1.4,-5 q1.5,-2 0,-4 q-1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>''',
-    "cocoa": '''
-          <path d="M3.9,-1.2 q3.4,0 3.4,2.7 q0,2.7 -3.4,2.7" stroke="#F4EEE6" stroke-width="1.4" fill="none"/>
+          <path class="steam" style="animation-delay:1.4s" d="M1.4,-5 q1.5,-2 0,-4 q-1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>'''),
+    "cocoa": dict(handle="#EDE4D8", hw=1.5, body='''
           <rect x="-3.9" y="-3.6" width="7.8" height="9.6" rx="1.6" fill="#F4EEE6"/>
           <rect x="-3.9" y="1" width="7.8" height="1.6" fill="#C9705A"/>
+          <path d="M2.6,-3 L2.6,5.4" stroke="#DED3C4" stroke-width="1.2" opacity=".6"/>
           <ellipse cx="0" cy="-3.6" rx="3.9" ry="1.1" fill="#6B4129"/>
           <rect x="-2.4" y="-4.6" width="1.8" height="1.4" rx=".5" fill="#FFFFFF"/><rect x=".4" y="-4.3" width="1.6" height="1.3" rx=".5" fill="#FFF6F0"/>
           <path class="steam" d="M-1,-6 q-1.5,-2 0,-4 q1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>
-          <path class="steam" style="animation-delay:1.4s" d="M1.4,-6 q1.5,-2 0,-4 q-1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>''',
+          <path class="steam" style="animation-delay:1.4s" d="M1.4,-6 q1.5,-2 0,-4 q-1.5,-2 0,-4" stroke="#FFFFFF" stroke-width=".8" fill="none" stroke-linecap="round"/>'''),
 }
 SIP_TILT = {"iced": 14, "tea": 22, "cocoa": 22}
 
@@ -138,24 +173,110 @@ def leaves(n, w, rnd, cols=("#E08A3C", "#C9512F", "#E8B04A", "#A8432C", "#D9773A
     return out
 
 
+TREE_COLS = {   # shadow, middle, light, specks (and a second middle for mixed crowns)
+    4: ("#C9849C", "#F2A9BF", "#FBD3DE", "#FFFFFF", "#8DC07F"),        # blossom with fresh leaves
+    5: ("#E08AA6", "#F2A9BF", "#FBD6E0", "#FFFFFF", "#F7BFD0"),        # full bloom
+    6: ("#3E6A48", "#5B8C5E", "#86B477", "#A9D08F", None),
+    7: ("#3B6545", "#56875A", "#82B073", "#B6D99A", None),
+    8: ("#40664A", "#5E8A5A", "#8BB06F", "#C9D88A", None),
+    9: ("#4D7A4C", "#78984A", "#D2BD58", "#E8B04A", "#C9A848"),        # starting to turn
+    10: ("#A3402A", "#D46F36", "#EDB04C", "#F6D08A", "#C9512F"),       # full autumn
+}
+
+
+def _limbs(rnd, x, y, ang, length, width, depth, segs, tips):
+    x2 = x + length * math.cos(math.radians(ang))
+    y2 = y + length * math.sin(math.radians(ang))
+    bend = rnd.uniform(-1, 1) * length * .14
+    cx = (x + x2) / 2 - bend * math.sin(math.radians(ang))
+    cy = (y + y2) / 2 + bend * math.cos(math.radians(ang))
+    segs.append((x, y, cx, cy, x2, y2, width, ang))
+    if depth == 0:
+        tips.append((x2, y2))
+        return
+    n = 2 if depth > 1 else rnd.choice([2, 3])
+    spread = rnd.uniform(20, 32)
+    for i in range(n):
+        a = ang - spread + 2 * spread * i / (n - 1) + rnd.uniform(-8, 8)
+        _limbs(rnd, x2, y2, a, length * rnd.uniform(.66, .78), width * .66, depth - 1, segs, tips)
+
+
+def _in_ellipse(rnd, cx, cy, rx, ry, where=None):
+    while True:
+        a, r = rnd.uniform(0, 2 * math.pi), math.sqrt(rnd.random())
+        px, py = cx + rx * r * math.cos(a), cy + ry * r * math.sin(a)
+        if where == "low" and py < cy - ry * .15:
+            continue
+        if where == "high" and not (py < cy + ry * .1 and px < cx + rx * .35):
+            continue
+        return px, py
+
+
 def tree(kind, x, y, s=1.0, month=None):
-    trunk = f'<rect x="-2" y="-16" width="4" height="16" fill="#5C4535"/>'
-    if kind == "winter":
-        br = ('<path d="M0,-16 L0,-30 M0,-22 L-9,-31 M0,-25 L8,-35 M-5,-26 L-8,-36 M4,-30 L2,-40 M0,-30 L-3,-41" '
-              'stroke="#5C4535" stroke-width="1.6" stroke-linecap="round" fill="none"/>'
-              '<path d="M-9,-31 L-6,-28 M8,-35 L5,-31 M-8,-36 L-6,-32 M2,-40 L1.5,-36 M-3,-41 L-2,-37" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>'
-              '<ellipse cx="0" cy="-1" rx="10" ry="2" fill="#FFFFFF" opacity=".8"/>')
-        return f'<g transform="translate({x},{y}) scale({s})">{trunk}{br}</g>'
-    cols = {"summer": ("#4E7E58", "#4A7753", "#557F5C", "#F6D08A"),
-            "spring": ("#F2A9BF", "#F6C1D0", "#FAD6E0", "#FFFFFF"),
-            "autumn": ("#D9773A", "#C9512F", "#E8B04A", "#FFD38A")}[kind]
-    crown = (f'<circle cx="0" cy="-26" r="14" fill="{cols[0]}"/><circle cx="-10" cy="-20" r="10" fill="{cols[1]}"/>'
-             f'<circle cx="10" cy="-21" r="10" fill="{cols[2]}"/>')
-    if kind == "spring" and month == 3:     # first blossoms opening: still mostly green buds
-        crown = ('<circle cx="0" cy="-26" r="14" fill="#8FBF86"/><circle cx="-10" cy="-20" r="10" fill="#7FB278"/><circle cx="10" cy="-21" r="10" fill="#97C58C"/>'
-                 + "".join(f'<circle cx="{dx}" cy="{dy}" r="2.2" fill="#F6C1D0"/>' for dx, dy in [(-6, -30), (5, -33), (9, -22), (-11, -19), (2, -24), (-3, -16)]))
-    rim = f'<path d="M-12,-32 A14,14 0 0,1 10,-37" stroke="{cols[3]}" stroke-width="2" fill="none" opacity=".45"/>'
-    return f'<g transform="translate({x},{y}) scale({s})">{trunk}{crown}{rim}</g>'
+    """A painted tree that changes every month: bare and snowy in winter, budding in March, blossom in April
+    and May, deep green in summer, turning in September, flame-coloured in October, nearly bare in November."""
+    month = month or 6
+    rnd = random.Random(month * 31 + 7)
+    bare = month in (12, 1, 2, 3, 11)
+    bark, bark_lt = "#5C4535", "#7A5C47"
+    out = [f'<g transform="translate({x},{y}) scale({s})">']
+    out.append('<ellipse cx="0" cy="1" rx="24" ry="2.6" fill="#2F3A30" opacity=".16"/>')
+    out.append(f'<path d="M-3.8,1 C-3.2,-7 -2.6,-14 -2.2,-20 L2.2,-20 C2.6,-14 3.2,-7 3.8,1 Z" fill="{bark}"/>'
+               f'<path d="M-3.8,1 Q-6.4,1.4 -8,2 M3.8,1 Q6.2,1.3 7.6,2" stroke="{bark}" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
+               f'<path d="M1,-1 C1.6,-8 1.6,-14 1.3,-19" stroke="{bark_lt}" stroke-width=".9" fill="none" opacity=".7"/>')
+    segs, tips = [], []
+    depth = 4 if bare else 2
+    for ang, ln in ((-132, 13), (-92, 15), (-52, 13)):
+        _limbs(rnd, 0, -19.5, ang + rnd.uniform(-6, 6), ln, 2.6, depth, segs, tips)
+    for (x0, y0, cx, cy, x2, y2, w, ang) in segs:
+        out.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x2:.1f},{y2:.1f}" stroke="{bark}" '
+                   f'stroke-width="{max(w, .35):.2f}" stroke-linecap="round" fill="none"/>')
+    if month in (12, 1, 2):                       # snow resting on the branches and round the roots
+        for (x0, y0, cx, cy, x2, y2, w, ang) in segs:
+            if w > .45 and abs(math.cos(math.radians(ang))) > .45:
+                out.append(f'<path d="M{x0:.1f},{y0 - w * .45:.1f} Q{cx:.1f},{cy - w * .45:.1f} {x2:.1f},{y2 - w * .45:.1f}" '
+                           f'stroke="#FFFFFF" stroke-width="{w * .6:.2f}" stroke-linecap="round" fill="none" opacity=".95"/>')
+        out.append('<ellipse cx="0" cy="0.6" rx="12" ry="2.2" fill="#FFFFFF" opacity=".85"/>')
+    elif month == 3:                              # first buds and the first few blossoms
+        for i, (tx, ty) in enumerate(tips):
+            if i % 3 == 0:
+                out.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="1.7" fill="#F6C1D0"/><circle cx="{tx:.1f}" cy="{ty:.1f}" r=".6" fill="#FFF3D6"/>')
+            else:
+                out.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="1.2" fill="#9CCB8A"/>')
+    elif month == 11:                             # the last leaves, and the fallen ones round the roots
+        cols = ["#B5652F", "#8E5A2B", "#C9873A", "#A0462E"]
+        for i, (tx, ty) in enumerate(tips):
+            if i % 3 != 1:
+                out.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{rnd.uniform(1.6, 2.6):.1f}" fill="{rnd.choice(cols)}"/>')
+        for _ in range(16):
+            lx = rnd.uniform(-22, 22)
+            out.append(f'<path d="M{lx:.1f},{rnd.uniform(-.5, 2):.1f} q1.5,-1.5 3,0 q-1.5,1.5 -3,0 Z" fill="{rnd.choice(cols)}" '
+                       f'transform="rotate({rnd.uniform(0, 180):.0f} {lx + 1.5:.1f} 0)"/>')
+    else:                                         # a full crown of leaves or blossom
+        dark, mid, light, speck, mid2 = TREE_COLS[month]
+        cx, cy, rx, ry = 0, -40, 25, 17
+        crown = ['<g filter="url(#brush)">']
+        for _ in range(15):
+            px, py = _in_ellipse(rnd, cx, cy, rx, ry, "low")
+            crown.append(f'<circle cx="{px + 1.5:.1f}" cy="{py + 2:.1f}" r="{rnd.uniform(7, 10):.1f}" fill="{dark}"/>')
+        for i in range(20):
+            px, py = _in_ellipse(rnd, cx, cy, rx * .95, ry * .95)
+            c = mid2 if (mid2 and i % 3 == 0) else mid
+            crown.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rnd.uniform(6.5, 9.5):.1f}" fill="{c}"/>')
+        for _ in range(11):
+            px, py = _in_ellipse(rnd, cx - 3, cy - 3, rx * .8, ry * .8, "high")
+            crown.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rnd.uniform(4, 6.5):.1f}" fill="{light}"/>')
+        crown.append('</g>')
+        for _ in range(55):
+            px, py = _in_ellipse(rnd, cx, cy, rx + 2, ry + 2)
+            crown.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rnd.uniform(.6, 1.3):.1f}" fill="{speck}" opacity="{rnd.uniform(.6, 1):.2f}"/>')
+        # a few twigs showing through the bottom of the crown
+        for (x0, y0, c1, c2, x2, y2, w, ang) in segs[:6]:
+            crown.append(f'<path d="M{x0:.1f},{y0:.1f} Q{c1:.1f},{c2:.1f} {x2:.1f},{y2:.1f}" stroke="{bark}" stroke-width="{w * .7:.2f}" '
+                         f'stroke-linecap="round" fill="none" opacity=".55"/>')
+        out += crown
+    out.append('</g>')
+    return "".join(out)
 
 
 def flowers(season, month, n, y0, y1, rnd):
@@ -180,7 +301,7 @@ def flowers(season, month, n, y0, y1, rnd):
                 out += f'<path d="M{x:.1f},{y:.1f} q2,-2 4,0 q-2,2 -4,0 Z" fill="{c}" transform="rotate({rnd.uniform(0, 180):.0f} {x+2:.1f} {y:.1f})"/>'
         return out
     if season == "spring":
-        count = int(n * (1.7 if month == 5 else 1.0))
+        count = int(n * (3.2 if month == 5 else 1.0))
         for _ in range(count):
             x, y = rnd.uniform(10, 990), rnd.uniform(y0, y1)
             if rnd.random() < .45:   # tulips
@@ -192,6 +313,8 @@ def flowers(season, month, n, y0, y1, rnd):
                 r = rnd.uniform(1.8, 2.8)
                 out += (f'<g class="sway" style="animation-delay:{rnd.uniform(0, 6):.1f}s"><path d="M{x:.1f},{y+12:.1f} L{x:.1f},{y:.1f}" stroke="#4E7F55" stroke-width=".9"/>'
                         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{petal}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*.4:.1f}" fill="{centre}"/></g>')
+        if month == 5:
+            out += may_meadow(n, y0, y1, rnd)
         return out
     # summer: wildflowers (the original look)
     cols = [("#FFF8EC", "#F8C74A"), ("#F6B6C3", "#FCE7A8"), ("#F8D66D", "#E9A23B"), ("#F9C9B6", "#FFF3D6")]
@@ -201,6 +324,28 @@ def flowers(season, month, n, y0, y1, rnd):
         r = rnd.uniform(1.8, 3.0)
         out += (f'<g class="sway" style="animation-delay:{rnd.uniform(0, 6):.1f}s"><path d="M{x:.1f},{y+12:.1f} L{x:.1f},{y:.1f}" stroke="#4E7F55" stroke-width=".9"/>'
                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{petal}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*.4:.1f}" fill="{centre}"/></g>')
+    return out
+
+
+def may_meadow(n, y0, y1, rnd):
+    """May: clumps of flowers in the foreground and a carpet of tiny blooms over the hill behind her."""
+    out = ""
+    header = y0 > 250
+    cols = ["#F6B6C3", "#FFFFFF", "#F8D66D", "#E85D6A", "#C8B6FF", "#FFF8EC"]
+    for _ in range(int(n * .45)):                 # clumps
+        cx, cy = rnd.uniform(15, 985), rnd.uniform(y0 + 4, y1 + 2)
+        for _ in range(rnd.randint(4, 7)):
+            x, y = cx + rnd.uniform(-7, 7), cy + rnd.uniform(-3, 3)
+            c = rnd.choice(cols)
+            out += (f'<g class="sway" style="animation-delay:{rnd.uniform(0, 6):.1f}s"><path d="M{x:.1f},{y+8:.1f} L{x:.1f},{y:.1f}" stroke="#4E7F55" stroke-width=".8"/>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(1.4, 2.4):.1f}" fill="{c}"/><circle cx="{x:.1f}" cy="{y:.1f}" r=".6" fill="#F8C74A"/></g>')
+    top, bottom = (y0 - 62, y0 - 2) if header else (y0 - 26, y0 - 2)
+    for _ in range(n * 7):                        # tiny blooms on the hill, smaller further away
+        x, y = rnd.uniform(5, 995), rnd.uniform(top, bottom)
+        if header and 222 < x < 392 and y < y0 + 4:   # keep clear of her, her books and her mug
+            continue
+        k = (y - top) / (bottom - top)
+        out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{.6 + k * 1.1:.2f}" fill="{rnd.choice(cols)}" opacity="{.65 + k * .35:.2f}"/>'
     return out
 
 
@@ -257,13 +402,27 @@ def fog(w, y, rnd, n=4):
                    for _ in range(n))
 
 
+LANTERN_DEFS = ('<defs><radialGradient id="lanternGlow"><stop offset="0" stop-color="#FFE7AE" stop-opacity=".8"/>'
+                '<stop offset=".35" stop-color="#FFCB73" stop-opacity=".32"/><stop offset="1" stop-color="#FFB85C" stop-opacity="0"/>'
+                '</radialGradient></defs>')
+
+
 def lanterns(positions, night_op):
-    out = ""
+    """Paper lanterns hanging from little shepherd's hooks. After dark they glow softly and light the grass
+    (a round gradient, so no hard edges)."""
+    out = LANTERN_DEFS
     for x, y in positions:
-        out += (f'<g transform="translate({x},{y})"><path d="M0,-14 L0,-9" stroke="#5C4535" stroke-width=".7"/><g class="lantern">'
-                f'<g opacity=".25">{night_op}<circle cx="0" cy="-4" r="9" fill="#FFD27A" filter="url(#blur3)"/></g>'
-                f'<rect x="-3" y="-9" width="6" height="8" rx="2.2" fill="#F2A65A"/><rect x="-3" y="-9" width="6" height="8" rx="2.2" fill="#FFE2A8" opacity="0">{night_op}</rect>'
-                f'<path d="M-3,-5 L3,-5" stroke="#D9773A" stroke-width=".4"/><rect x="-1.6" y="-10" width="3.2" height="1.2" fill="#5C4535"/></g></g>')
+        out += (f'<g transform="translate({x},{y})">'
+                f'<g opacity="0">{night_op}<ellipse cx="3.4" cy=".6" rx="9" ry="1.8" fill="url(#lanternGlow)" opacity=".7"/>'
+                f'<circle cx="3.4" cy="-12" r="15" fill="url(#lanternGlow)"/></g>'
+                f'<path d="M0,1.5 L0,-17.6 Q0,-20.2 2.2,-20.2 Q3.4,-20.2 3.4,-18.8" stroke="#4A3B33" stroke-width=".8" fill="none" stroke-linecap="round"/>'
+                f'<g class="lantern"><path d="M3.4,-18.8 L3.4,-16.6" stroke="#4A3B33" stroke-width=".4"/>'
+                f'<ellipse cx="3.4" cy="-12.4" rx="3.3" ry="3.9" fill="#E8955A"/>'
+                f'<ellipse cx="3.4" cy="-12.4" rx="3.3" ry="3.9" fill="#FFDFA0" opacity="0">{night_op}</ellipse>'
+                f'<ellipse cx="3.4" cy="-11.8" rx="1.5" ry="1.9" fill="#FFF6DA" opacity="0">{night_op}</ellipse>'
+                f'<path d="M3.4,-16.3 Q.9,-12.4 3.4,-8.5 M3.4,-16.3 Q5.9,-12.4 3.4,-8.5" stroke="#B8663A" stroke-width=".35" fill="none" opacity=".6"/>'
+                f'<rect x="2" y="-16.9" width="2.8" height="1" rx=".35" fill="#5C4535"/><rect x="2.2" y="-8.9" width="2.4" height=".9" rx=".35" fill="#5C4535"/>'
+                f'<path d="M3.4,-8 L3.4,-6.4" stroke="#C9512F" stroke-width=".6" stroke-linecap="round"/></g></g>')
     return out
 
 

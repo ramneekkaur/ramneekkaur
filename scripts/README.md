@@ -30,10 +30,14 @@ The scene follows the calendar. The GitHub Action in `.github/workflows/seasonal
 
 | Season | Months | Outfit and drink | Look |
 |---|---|---|---|
-| Winter | Dec–Feb | coat and scarf, hot chocolate | snow, frost-blue hills, bare tree, short days |
-| Spring | Mar–May | dusty-rose cardigan, tea | blossom tree, tulips and daisies, petals, butterflies |
-| Summer | Jun–Aug | light top, iced coffee | sunflowers, dragonflies, most fireflies, long days |
-| Autumn | Sep–Nov | dusty-rose cardigan, tea | maple tree, mushrooms, falling leaves |
+| Winter | Dec–Feb | coat and scarf, hot chocolate | snow, frost-blue hills, bare snowy tree, short days |
+| Spring | Mar–May | cardigan, tea | budding then blossoming tree, tulips and daisies, petals, butterflies |
+| Summer | Jun–Aug | light top, iced coffee in a glass mug | deep-green tree, sunflowers, dragonflies, most fireflies, long days |
+| Autumn | Sep–Nov | cardigan, tea | turning then flame-coloured tree, mushrooms, falling leaves |
+
+Her clothes change colour every month: forest green (Dec), camel (Jan), Valentine's red (Feb), sage (Mar),
+butter yellow (Apr), lilac (May), cream (Jun), sky blue (Jul), peach (Aug), dusty rose (Sep), deep teal (Oct)
+and wine (Nov). She always holds her mug by the handle and turns it toward her face to sip.
 
 One detail per month: January frost and Orion, February hearts, March first blossoms, April rain and rainbow, May most flowers, June longest day, July Summer Triangle, August Perseid meteors, September harvest moon, October lanterns, November fog, December snow and fairy lights.
 
@@ -51,7 +55,9 @@ To preview any month by hand, run the workflow from the Actions tab and type a m
 ## Things that are easy to change
 **In `seasons.py`:**
 - `SUNSET`: how long the day lasts each month (fraction of the cycle).
-- `HILLS`, `OUTFITS`, `DRINKS`: colours for each season.
+- `MONTH_STYLE`: her outfit colour (and scarf colour in winter) for each month.
+- `TREE_COLS`: the tree's colours for each month with leaves or blossom.
+- `HILLS`, `DRINKS`: colours for each season.
 - `SEASON_OF`: which months belong to which season.
 
 **In `build_day.py`:**
